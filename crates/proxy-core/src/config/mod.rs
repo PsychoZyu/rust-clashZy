@@ -3352,9 +3352,10 @@ fn validate_raw_yaml_proxy_mapping(
                 }
             }
         }
+        "blackstone" => {}
         other => {
             return Err(fail(format!(
-                "proxy '{name}' uses unsupported protocol type '{other}' (supported: ss, vmess, vless, trojan, hysteria2, tuic, anytls, socks5, http)"
+                "proxy '{name}' uses unsupported protocol type '{other}' (supported: ss, vmess, vless, trojan, hysteria2, tuic, anytls, blackstone, socks5, http)"
             )));
         }
     }
