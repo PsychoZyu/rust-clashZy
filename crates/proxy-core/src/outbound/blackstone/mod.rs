@@ -318,7 +318,7 @@ fn decode_socks_addr(buf: &[u8], uot: bool) -> io::Result<(TargetAddr, usize)> {
         let domain = String::from_utf8(buf[2..2 + dlen].to_vec())
             .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "blackstone: invalid domain utf8"))?;
         let port = u16::from_be_bytes([buf[2 + dlen], buf[2 + dlen + 1]]);
-        Ok((TargetAddr::new_domain(domain, port), 4 + dlen))
+        Ok((TargetAddr { host: HostName::Domain(domain), port }, 4 + dlen))
     } else {
         Err(io::Error::new(io::ErrorKind::InvalidData, format!("blackstone: unknown atyp {atyp}")))
     }
@@ -567,7 +567,7 @@ impl OutboundUdpSession for BlackstoneUotSession {
                 let domain = String::from_utf8(buf[..len].to_vec())
                     .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "blackstone: invalid UOT domain"))?;
                 let port = u16::from_be_bytes([buf[len], buf[len + 1]]);
-                TargetAddr::new_domain(domain, port)
+                TargetAddr { host: HostName::Domain(domain), port }
             }
             other => {
                 return Err(io::Error::new(io::ErrorKind::InvalidData, format!("blackstone: unknown UOT atyp {other}")));
@@ -1064,7 +1064,10 @@ impl OutboundHandler for BlackstoneOutbound {
                 }
                 if cfg.udp_over_tcp {
                     let magic_port = if cfg.udp_over_tcp_version == 2 { 1 } else { 0 };
-                    let uot_dest = TargetAddr::new_domain(UOT_V2_MAGIC_ADDR.to_string(), magic_port);
+                    let uot_dest = TargetAddr {
+                        host: HostName::Domain(UOT_V2_MAGIC_ADDR.to_string()),
+                        port: magic_port,
+                    };
                     let stream = BlackstoneStream::connect(
                         &cfg.server,
                         cfg.port,

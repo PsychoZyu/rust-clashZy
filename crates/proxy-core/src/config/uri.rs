@@ -3233,9 +3233,15 @@ pub fn export_proxy_uri(node: &ProxyNodeConfig) -> String {
                 percent_encode_fragment(name)
             )
         }
-        ProxyNodeConfig::Blackstone { name, .. } => Err(ProxyError::Config(format!(
-            "share URI export is not supported for Blackstone node '{name}'"
-        ))),
+        ProxyNodeConfig::Blackstone {
+            name, server, port, ..
+        } => {
+            let host_port = format_uri_host_port(server, *port);
+            format!(
+                "blackstone://{host_port}#{}",
+                percent_encode_fragment(name)
+            )
+        }
         ProxyNodeConfig::Anytls {
             name,
             server,
