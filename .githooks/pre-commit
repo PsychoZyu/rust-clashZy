@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+check_ident() {
+  local role="$1"
+  local ident="$2"
+  local name email
+  name="$(printf '%s' "$ident" | sed -n 's/^\(.*\) <[^>]*>.*/\1/p' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | tr '[:upper:]' '[:lower:]')"
+  email="$(printf '%s' "$ident" | sed -n 's/.*<\([^>]*\)>.*/\1/p' | tr '[:upper:]' '[:lower:]')"
+  case "$email" in
+    rustclash.labs@proton.me|noreply@github.com|*"[bot]@users.noreply.github.com")
+      ;;
+    *)
+      echo "ERROR: Refusing commit — $role email '$email' exposes a personal account." >&2
+      echo "Run: ./scripts/setup_git_identity.sh" >&2
+      exit 1
+      ;;
+  esac
+  case "$name" in
+    "rustclash labs"|github|*"[bot]")
+      return 0
+      ;;
+    *)
+      echo "ERROR: Refusing commit — $role name '$name' exposes a personal account." >&2
+      echo "Run: ./scripts/setup_git_identity.sh" >&2
+      exit 1
+      ;;
+  esac
+}
+
+check_ident "author" "$(git var GIT_AUTHOR_IDENT)"
+check_ident "committer" "$(git var GIT_COMMITTER_IDENT)"

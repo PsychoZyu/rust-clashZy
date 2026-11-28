@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="56.89" y1="37.93" x2="455.11" y2="474.07" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="52%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+    <linearGradient id="routeGrad" x1="132.74" y1="260.74" x2="379.26" y2="260.74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#A7F3D0" />
+    </linearGradient>
+    <clipPath id="squircleClip">
+      <rect x="28.44" y="28.44" width="455.11" height="455.11" rx="113.78" ry="113.78" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircleClip)">
+    <!-- Emerald Gradient Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bgGrad)" />
+    <!-- Subtle Geometric Routing Arcs -->
+    <path d="M -28.44,199.11 C 104.3,66.37 293.93,28.44 483.56,104.3 L 512,0 L 0,0 Z" fill="#FFFFFF" fill-opacity="0.08" />
+    <path d="M 75.85,512 C 208.59,369.78 369.78,322.37 540.44,350.81 L 540.44,540.44 L 75.85,540.44 Z" fill="#022C22" fill-opacity="0.22" />
+
+    <!-- Upper Geometric Slanted 'R' -->
+    <path fill="#FFFFFF" fill-rule="evenodd"
+      d="M 171.61,239.41 L 190.1,142.22 L 291.56,142.22 C 332.8,142.22 354.61,163.08 347.97,195.32 C 341.81,224.24 317.63,239.41 280.65,239.41 L 171.61,239.41 Z
+         M 223.76,175.41 L 279.7,175.41 C 296.77,175.41 305.3,182.99 302.46,195.32 C 299.61,207.64 288.71,212.86 272.12,212.86 L 216.65,212.86 Z" />
+
+    <!-- Lower Stem & Diagonal Leg of 'R' -->
+    <path fill="#FFFFFF"
+      d="M 163.56,282.07 L 209.07,282.07 L 195.32,353.19 L 149.81,353.19 Z
+         M 248.89,282.07 L 297.72,282.07 L 338.49,353.19 L 287.29,353.19 Z" />
+
+    <!-- Integrated Forward Split-Routing Stream Arrow -->
+    <path fill="url(#routeGrad)"
+      d="M 132.74,271.64 L 138.43,249.84 L 316.68,249.84 L 310.04,231.35 L 377.36,260.74 L 310.04,290.13 L 316.68,271.64 Z" />
+  </g>
+</svg>
